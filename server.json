@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.borean-dev/planbrake",
+  "title": "PlanBrake",
+  "description": "Gate destructive Terraform & OpenTofu plans in CI and MCP workflows with zero secret exposure.",
+  "websiteUrl": "https://planbrake.borean.dev",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/borean-dev/planbrake",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/borean-dev/planbrake/releases/download/v1.0.0/planbrake-1.0.0.mcpb",
+      "fileSha256": "45f8793f4bb1551d0514a8b8e596b12b12e45bd13784bed17b699ef44763a502",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

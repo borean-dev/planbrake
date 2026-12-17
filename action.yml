@@ -1,0 +1,43 @@
+name: "PlanBrake Terraform Destroy Gate"
+description: "Gate destructive Terraform & OpenTofu plans in CI with blast-radius budgets and protected-resource policy."
+author: Borea
+branding:
+  icon: shield
+  color: orange
+inputs:
+  plan:
+    description: Path to the JSON plan produced by `terraform show -json tfplan`
+    required: false
+    default: tfplan.json
+  policy:
+    description: Optional path to a PlanBrake policy JSON file
+    required: false
+  format:
+    description: Output format — text, markdown, json, sarif, github or svg
+    required: false
+    default: github
+  fail-on:
+    description: Lowest severity that fails the gate — critical, high or medium
+    required: false
+    default: high
+  output:
+    description: Optional file path for the report (stdout when empty)
+    required: false
+runs:
+  using: composite
+  steps:
+    - uses: oven-sh/setup-bun@v2
+      with:
+        bun-version: 1.3.13
+    - shell: bash
+      env:
+        PLAN_FILE: ${{ inputs.plan }}
+        POLICY_FILE: ${{ inputs.policy }}
+        FORMAT: ${{ inputs.format }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        OUTPUT_FILE: ${{ inputs.output }}
+      run: |
+        args=(check "$PLAN_FILE" --format "$FORMAT" --fail-on "$FAIL_ON")
+        if [[ -n "$POLICY_FILE" ]]; then args+=(--policy "$POLICY_FILE"); fi
+        if [[ -n "$OUTPUT_FILE" ]]; then args+=(-o "$OUTPUT_FILE"); fi
+        bun "$GITHUB_ACTION_PATH/src/cli.ts" "${args[@]}"
