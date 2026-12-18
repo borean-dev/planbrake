@@ -34,6 +34,12 @@ Run over stdio (`planbrake mcp` or via the `.mcpb` Desktop Extension in Releases
 - `analyze_terraform_plan` — evaluates a Terraform/OpenTofu JSON plan against destroy budgets and protected-resource policies.
 - `check_protected_resources` — inspects specific resource addresses for destroy/replace hazards.
 
+### Glama MCP Directory
+
+[![PlanBrake MCP server](https://glama.ai/mcp/servers/borean-dev/planbrake/badges/score.svg)](https://glama.ai/mcp/servers/borean-dev/planbrake)
+
+View [PlanBrake on Glama](https://glama.ai/mcp/servers/borean-dev/planbrake) to browse available tools, check its quality score, or test the server online with [MCP Inspector](https://glama.ai/mcp/inspector).
+
 ## License
 
 MIT — © 2026 [Borea](https://borean.dev)
